@@ -34,20 +34,19 @@ The `main()` function in the script serves as the entry point for managing the a
 
 ### Functionality
 
-1. **Clearing the Database (`--clear` flag)**:
-    - When the `--clear` flag is used, the function clears the database.
-    - If a configuration file is specified using the `--config` option, the database is cleared for the subfolder that matches the `EMBEDDING_MODEL` defined in the config.
-    - The `clear_database` function is invoked to handle the clearing process.
-
-2. **Resetting the Database (`--reset` flag) with a Configuration**:
-    - If the `--reset` flag is combined with the `--config` option, the function will first clear the database subfolder specified by the configuration.
-    - If the folder is not found, a `FolderNotFoundError` is caught, and an error message is printed.
-    - After clearing, the function proceeds to load the documents, split them into chunks, and then add them to the database using the `add_to_chroma` function.
-
-3. **Populating the Database**:
+1. **Populating the Database**:
     - When only the `--config` option is provided without the `--reset` or `--clear` flags, the function populates the database directly based on the configuration specified.
     - The `load_documents` function is used to retrieve the data, which is then processed by `split_documents` into smaller chunks.
     - Finally, these chunks are added to the database using the `add_to_chroma` function.
+
+2. **Resetting the Database (`--reset` flag) with a Configuration**:
+    - If the `--reset` flag is combined with the `--config` option, the function will first clear the database subfolder specified by the configuration.
+    - After clearing, the function proceeds to load the documents with `load_documents`, split them into chunks with `split_documents`, and then add them to the database using the `add_to_chroma` function.
+
+3. **Clearing the Database (`--clear` flag)**:
+    - When the `--clear` flag is used, the function clears the database.
+    - If a configuration file is specified using the `--config` option, the database is cleared for the subfolder that matches the `EMBEDDING_MODEL` defined in the config.
+    - The `clear_database` function is invoked to handle the clearing process.
 
 ### Example Usage
 
