@@ -73,7 +73,7 @@ The HTML template is designed to be flexible and can be easily customized by mod
 
 # CSS
 
-The CSS files define the visual appearance and responsive behavior of the SEUS RAG web interface. This section provides an overview of the key styles and layouts defined in the CSS files.
+The CSS files define the visual appearance and responsive behavior of the web interface. This section provides an overview of the key styles and layouts defined in the CSS files.
 
 ## **base.css**
 
@@ -81,20 +81,14 @@ The `base.css` file contains global styles and responsive layout rules for diffe
 
 - **Base Styles**: 
   - Sets the default height, margin, font size, and overflow behavior for the `html` and `body` elements.
-  - Includes a transition effect for padding adjustments.
 
 - **Overlay Styles**:
-  - Styles for the overlay and background elements used for modal dialogs or loading screens.
-  - Provides a smooth transition when the overlay is shown or hidden.
+  - Styles for the overlay and background elements used for modal dialogs or loading screens
 
 - **Responsive Layouts**:
   - **Small Screens**: Adjusts sidebar widths and padding for small screen devices.
   - **Medium Screens**: Configures sidebar widths and padding for medium-sized screens, offering more space for content.
   - **Large Screens**: Defines sidebar widths and padding for large screen devices, maximizing the visible content area.
-
-- **Utility Classes**:
-  - `.info-icon`: Styles information icons used throughout the interface.
-  - `.tooltip-inner` and `.tooltip`: Customize the appearance of tooltips.
 
 ## **chatbox.css**
 
@@ -108,17 +102,12 @@ The `chatbox.css` file focuses on the layout and styling of the chat interface.
   - Utilizes a flexible card structure to organize the chat header, body, and footer.
   - The chat body supports scrolling to accommodate long conversations.
 
-- **Message Bubbles**:
-  - `.message`: Styles individual chat messages, with separate classes for incoming and outgoing messages.
-  - Rounded corners and appropriate padding ensure a clean, readable interface.
-
 ## **sidebar-common.css**
 
 The `sidebar-common.css` file contains styles shared by both the left and right sidebars.
 
 - **Sidebar Layout**:
   - Both sidebars are styled with consistent background colors, positioning, and transitions for smooth opening and closing.
-  - The `.nav` class ensures the sidebar content is scrollable and fits within the viewport.
 
 - **Nav Headers and Footers**:
   - Headers and footers within the sidebars are styled to fit the overall design, with appropriate padding and font sizes.
@@ -170,4 +159,53 @@ These CSS files are designed to be modular and easily customizable. Key areas fo
 - **Responsive Design**: Modifying the media queries in `base.css` allows for fine-tuning the layout on different screen sizes.
 - **Component Styles**: Each component, such as the chatbox or sidebars, can be customized independently to better fit your application's needs.
 
-By structuring the CSS in this modular way, it becomes easier to maintain and extend the styles as the project evolves.
+# JavaScript
+
+The JavaScript code manages the interactive behavior of the web interface. It handles the initialization of settings, responsive design adjustments, user interactions with sidebars and chat functionality, and communication with the server.
+
+## Structure Overview
+
+- **Initialization (`DOMContentLoaded` Event)**:
+  - The script initializes once the DOM content is fully loaded. It sets up UI elements, default settings, and binds events to various elements.
+  - The `init()` function is the main entry point, orchestrating the setup of the interface and configuration options.
+
+## Key Functions
+
+- **`init()`**:
+  - Initializes default settings, clears chat history, handles responsive classes, and binds events to UI elements.
+  - Configures tooltips, sidebars, and loads document data for the database view.
+
+- **Event Binding Functions**:
+  - **`bindEvents()`**: Binds UI events like sidebar toggles, chat input handling, and window resizing.
+  - **`bindChatEvents()`**: Binds events related to chat functionality, such as sending messages via button click or Enter key press.
+
+- **Responsive Design Handling**:
+  - **`handleResponsiveClasses()`**: Adjusts the layout and classes based on the window width, ensuring the interface is responsive across different screen sizes.
+  - **`collapseSidebarsOnLoad()`**: Collapses sidebars on page load based on the current screen size.
+
+- **Settings Management**:
+  - **`initializeDefaultSettings()`**: Sets the default values for various search and model settings.
+  - **`updateSettings()`**: Updates the settings on the server whenever a user changes a setting in the UI. This includes debounced submission to avoid excessive requests.
+
+- **Chat and Context Management**:
+  - **`submitQuery()`**: Handles the submission of a user's query, sends it to the server, and displays the response along with the retrieved context.
+  - **`clearChatHistory()`**: Clears the chat history on the client side and resets the interface if necessary.
+  - **`addContextElement()`**: Dynamically adds a new context element to the right sidebar, including options to view, download, and navigate through the associated PDF document.
+
+- **Sidebar and Tooltip Management**:
+  - **`toggleSidebar()`**: Toggles the visibility of the left and right sidebars.
+  - **`initTooltips()`**: Initializes Bootstrap tooltips for elements that require additional context or information.
+
+## Advanced Features
+
+- **PDF Handling**:
+  - **`displayPDF()`**: Manages the display of PDF documents, including page navigation and zoom functionality, allowing users to interact with documents directly within the interface.
+
+- **Debounce Utility**:
+  - **`debounce(func, wait)`**: A utility function to delay the execution of another function, used to optimize settings submission by preventing rapid successive requests.
+
+- **Context Management**:
+  - **`setupContextCollapseEvents()`**: Sets up event listeners for collapsing and expanding context elements.
+  - **`setupCloseEventListener()`**: Binds the close event to dynamically created close buttons, allowing users to remove context elements from the view.
+
+This JavaScript code ensures a dynamic and responsive user experience, enabling seamless interaction with the web interface.
