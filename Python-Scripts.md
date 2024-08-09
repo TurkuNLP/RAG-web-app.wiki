@@ -40,10 +40,10 @@ This file contains configuration settings for different environments or use case
 
 ## **get_embedding_function.py**
 
-This script provides a function to load different embedding models based on the specified model name. It supports various models like `sentence-transformers`, `openai`, and `voyage` models.
+This script provides a function to load different embedding models based on the specified model name. It supports various models like `openai`, and `voyage` models.
 
 ### Key Function:
-- **`get_embedding_function(model_name)`**: Returns the embedding function corresponding to the given model name. If the model is not supported, it prints an error message.
+- **`get_embedding_function(model_name)`**: Returns the embedding function corresponding to the given model name.
 
 ---
 
@@ -52,7 +52,7 @@ This script provides a function to load different embedding models based on the 
 This script is responsible for loading language models (LLMs) based on the specified model name. It supports models like `Mistral`, `Llama`, and `GPT-3.5-turbo`.
 
 ### Key Function:
-- **`get_llm_function(model_name)`**: Returns the language model function corresponding to the given model name. If the model is not supported, it prints an error message.
+- **`get_llm_function(model_name)`**: Returns the language model function corresponding to the given model name.
 
 ---
 
@@ -74,7 +74,7 @@ This script defines a class `ConversationalRagChain` that encapsulates a RAG app
 
 
 # Database
-6 files in python-scripts folder are related to the RAG pipeline.
+4 files in python-scripts folder are related to the RAG pipeline.
 * Loading parameters : **parameters.py, config.json**
 * Loading the embedding model : **get_embedding_function.py**
 * Function to create, reset, clear the database : **populate_database.py**
