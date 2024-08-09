@@ -22,8 +22,8 @@ The Python server uses Flask to handle routes and serve the web interface. It is
 ## Usage
 
 The server is started with the following command:
-```sh
-python {app_name}_app.py 
+  ```sh
+  python {app_name}_app.py 
 
 # HTML
 
