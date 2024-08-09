@@ -114,7 +114,14 @@ The `main()` function in the script serves as the entry point for managing the a
     - The `clear_database` function is invoked to handle the clearing process.
 
 ### Example Usage
+- **Populate the Database**:
+  ```sh
+  python populate_database.py --config CONFIG_NAME
+
+- **Reset the Database**:
+  ```sh
+  python populate_database.py --config CONFIG_NAME --reset
 
 - **Clear the Database**:
   ```sh
-  python script.py --clear
+  python populate_database.py --config CONFIG_NAME --clear
