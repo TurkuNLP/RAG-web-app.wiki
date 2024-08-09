@@ -74,7 +74,7 @@ This script defines a class `ConversationalRagChain` that encapsulates a RAG app
 
 
 # Database
-4 files in python-scripts folder are related to the RAG pipeline.
+4 files in python-scripts folder are related to the Database.
 * Loading parameters : **parameters.py, config.json**
 * Loading the embedding model : **get_embedding_function.py**
 * Function to create, reset, clear the database : **populate_database.py**
