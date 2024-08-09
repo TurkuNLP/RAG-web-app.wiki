@@ -70,3 +70,104 @@ The HTML structure defines the layout and content of the web interface for the S
 The HTML template is designed to be flexible and can be easily customized by modifying the associated CSS and JavaScript files. Key areas of customization include:
 
 - **Sidebar Items**: Additional settings or features can be added to the left or right sidebars.
+
+# CSS
+
+The CSS files define the visual appearance and responsive behavior of the SEUS RAG web interface. This section provides an overview of the key styles and layouts defined in the CSS files.
+
+## **base.css**
+
+The `base.css` file contains global styles and responsive layout rules for different screen sizes.
+
+- **Base Styles**: 
+  - Sets the default height, margin, font size, and overflow behavior for the `html` and `body` elements.
+  - Includes a transition effect for padding adjustments.
+
+- **Overlay Styles**:
+  - Styles for the overlay and background elements used for modal dialogs or loading screens.
+  - Provides a smooth transition when the overlay is shown or hidden.
+
+- **Responsive Layouts**:
+  - **Small Screens**: Adjusts sidebar widths and padding for small screen devices.
+  - **Medium Screens**: Configures sidebar widths and padding for medium-sized screens, offering more space for content.
+  - **Large Screens**: Defines sidebar widths and padding for large screen devices, maximizing the visible content area.
+
+- **Utility Classes**:
+  - `.info-icon`: Styles information icons used throughout the interface.
+  - `.tooltip-inner` and `.tooltip`: Customize the appearance of tooltips.
+
+## **chatbox.css**
+
+The `chatbox.css` file focuses on the layout and styling of the chat interface.
+
+- **Chatbox Container**:
+  - Defines the layout and dimensions of the chatbox, ensuring it occupies the full height of its container.
+  - Styles the chat input area and send button, creating a user-friendly input interface.
+
+- **Card Layout**:
+  - Utilizes a flexible card structure to organize the chat header, body, and footer.
+  - The chat body supports scrolling to accommodate long conversations.
+
+- **Message Bubbles**:
+  - `.message`: Styles individual chat messages, with separate classes for incoming and outgoing messages.
+  - Rounded corners and appropriate padding ensure a clean, readable interface.
+
+## **sidebar-common.css**
+
+The `sidebar-common.css` file contains styles shared by both the left and right sidebars.
+
+- **Sidebar Layout**:
+  - Both sidebars are styled with consistent background colors, positioning, and transitions for smooth opening and closing.
+  - The `.nav` class ensures the sidebar content is scrollable and fits within the viewport.
+
+- **Nav Headers and Footers**:
+  - Headers and footers within the sidebars are styled to fit the overall design, with appropriate padding and font sizes.
+
+- **Link and Button Styles**:
+  - Sidebar links and buttons are styled to enhance usability, with hover effects and active states clearly defined.
+
+## **sidebar-left.css**
+
+The `sidebar-left.css` file provides specific styles for the left sidebar, including its collapsed state.
+
+- **Sidebar Dimensions**:
+  - Sets a maximum width for the left sidebar, ensuring it doesn't take up too much screen space.
+
+- **Collapsed State**:
+  - Styles for when the left sidebar is collapsed, hiding unnecessary content and adjusting the sidebar toggle button.
+
+- **Nav Body**:
+  - Custom styles for the cards and buttons within the left sidebar, including the settings and database sections.
+
+## **sidebar-right.css**
+
+The `sidebar-right.css` file focuses on the right sidebar, which displays context information retrieved during the chat.
+
+- **Sidebar Dimensions**:
+  - Adjusts the width of the right sidebar based on screen size and state (collapsed or expanded).
+
+- **Context Retriever**:
+  - Styles the cards and buttons related to context retrieval, ensuring they are visually consistent with the rest of the interface.
+
+- **PDF Viewer**:
+  - Specific styles for displaying PDFs within the right sidebar, including controls for navigating and zooming in the document.
+
+## **variables.css**
+
+The `variables.css` file defines CSS variables (custom properties) for consistent theming and easy maintenance.
+
+- **Color Variables**:
+  - Variables for primary colors, shades, and background colors are defined, allowing for quick adjustments to the theme.
+
+- **SVG Filters**:
+  - Custom filters for SVG icons are defined to match the color scheme of the interface.
+
+## Customization and Maintenance
+
+These CSS files are designed to be modular and easily customizable. Key areas for customization include:
+
+- **Colors and Themes**: Adjusting the color variables in `variables.css` can quickly change the look and feel of the entire interface.
+- **Responsive Design**: Modifying the media queries in `base.css` allows for fine-tuning the layout on different screen sizes.
+- **Component Styles**: Each component, such as the chatbox or sidebars, can be customized independently to better fit your application's needs.
+
+By structuring the CSS in this modular way, it becomes easier to maintain and extend the styles as the project evolves.
