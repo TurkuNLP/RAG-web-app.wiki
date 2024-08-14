@@ -7,7 +7,7 @@ The Python server uses Flask to handle routes and serve the web interface. It is
 ## Code Description
 
 - **Initialization and Configuration**:
-  - **Don't forget to specify the name of the config in `load_config()` function.
+  - Don't forget to specify the name of the config in `load_config()` function and the root to the server.
   - **`init_app()`**: Initializes the application by loading the configuration and setting up the file upload path.
   - **`load_rag(settings=None)`**: Loads the RAG (Retrieval-Augmented Generation) chain based on the specified configuration settings. If no settings are provided, default parameters are used.
 
