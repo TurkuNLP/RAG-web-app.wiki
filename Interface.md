@@ -28,6 +28,7 @@ The Python server uses Flask to handle routes and serve the web interface. It is
 # HTML
 
 The HTML structure defines the layout and content of the web interface for the SEUS RAG application. This section describes the main components and structure of the HTML file.
+The HTML files can be found in `templates` folder
 
 ## Structure Overview
 
@@ -74,6 +75,7 @@ The HTML template is designed to be flexible and can be easily customized by mod
 # CSS
 
 The CSS files define the visual appearance and responsive behavior of the web interface. This section provides an overview of the key styles and layouts defined in the CSS files.
+All the CSS files can be found in `static/css` folder
 
 ## **base.css**
 
@@ -162,6 +164,7 @@ These CSS files are designed to be modular and easily customizable. Key areas fo
 # JavaScript
 
 The JavaScript code manages the interactive behavior of the web interface. It handles the initialization of settings, responsive design adjustments, user interactions with sidebars and chat functionality, and communication with the server.
+JavaScript files can be found in `static/js` folder
 
 ## Structure Overview
 
