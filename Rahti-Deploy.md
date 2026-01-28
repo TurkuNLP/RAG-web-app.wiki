@@ -75,7 +75,7 @@ FAISS must not use ephemeral storage.
       resources:
         requests:
           storage: 10Gi
-
+    YAML
 Apply it:
 
     oc apply -f pvc.yaml
