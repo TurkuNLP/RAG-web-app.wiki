@@ -65,6 +65,7 @@ FAISS must not use ephemeral storage.
 
 ### Create PVC
 
+    oc apply -f - <<'YAML'
     apiVersion: v1
     kind: PersistentVolumeClaim
     metadata:
@@ -76,9 +77,6 @@ FAISS must not use ephemeral storage.
         requests:
           storage: 10Gi
     YAML
-Apply it:
-
-    oc apply -f pvc.yaml
 
 ---
 
