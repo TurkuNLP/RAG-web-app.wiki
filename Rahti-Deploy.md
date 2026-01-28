@@ -18,9 +18,9 @@ This guide deploys **TurkuNLP/RAG-web-app** on **Rahti (OpenShift)** using a **n
 ## 1. Login to Rahti and select project
 
     oc login https://api.2.rahti.csc.fi:6443 --token=YOUR_TOKEN
-    oc new-project rag-web-app
+    oc new-project seus-rag
     # or
-    oc project rag-web-app
+    oc project seus-rag
 
 ---
 
@@ -52,6 +52,8 @@ Create and apply secrets (example):
 
     oc create secret generic rag-secrets \
       --from-literal=OPENAI_API_KEY=xxxxx
+
+    oc set data secret/rag-secrets HF_API_TOKEN=xxxx
 
     oc set env deploy/rag-web-app --from=secret/rag-secrets
 
